@@ -6,7 +6,7 @@ resources:
 
 images:
   - name: hung16/taskflow-backend
-    newTag: latest
+    newTag: wrong-test
   - name: hung16/taskflow-frontend
     newTag: latest
 
