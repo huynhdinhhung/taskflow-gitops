@@ -3,13 +3,18 @@ kind: Application
 metadata:
   name: taskflow
   namespace: argocd
+  labels:
+    app.kubernetes.io/name: taskflow
+    app.kubernetes.io/part-of: taskflow-platform
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
 spec:
-  project: default
+  project: taskflow
 
   source:
     repoURL: https://github.com/huynhdinhhung/taskflow-gitops.git
     targetRevision: main
-    path: apps/taskflow/base
+    path: apps/taskflow/overlays/production
 
   destination:
     server: https://kubernetes.default.svc
@@ -21,3 +26,5 @@ spec:
       selfHeal: true
     syncOptions:
       - CreateNamespace=true
+      - ApplyOutOfSyncOnly=true
+      - PrunePropagationPolicy=foreground
